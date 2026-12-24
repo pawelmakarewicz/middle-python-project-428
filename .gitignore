@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Сборка фронтенда (make build)
+public/index.html
+public/assets/
+
+# Локальные настройки
+.env
+.DS_Store

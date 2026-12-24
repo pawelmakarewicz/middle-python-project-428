@@ -1,0 +1,30 @@
+[project]
+name = "flight-booking"
+version = "0.1.0"
+description = "Бэкенд для бронирования авиабилетов"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.4",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# E/F - базовые ошибки, I - порядок импортов, UP - современный синтаксис,
+# B - частые ловушки Python, ASYNC - блокирующие вызовы внутри async-кода
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Проект не собирается в пакет, поэтому корень добавляем в пути импорта явно
+pythonpath = ["."]
