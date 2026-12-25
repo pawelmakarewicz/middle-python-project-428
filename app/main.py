@@ -2,11 +2,11 @@ from fastapi import FastAPI
 
 
 def create_app() -> FastAPI:
-    """Собирает и возвращает приложение.
+    app = FastAPI(title="Flight Booking API")
 
-    TODO:
-    - GET /api/health отвечает 200 и телом {"status": "ok"};
-    - HEAD /api/health отвечает тем же кодом, но без тела;
-    - хелсчек не зависит ни от базы, ни от собранного фронтенда.
-    """
-    raise NotImplementedError
+    @app.head("/api/health", include_in_schema=False)
+    @app.get("/api/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    return app

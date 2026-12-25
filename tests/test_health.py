@@ -1,4 +1,21 @@
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
 def test_health_returns_ok():
-    # TODO: запросить GET /api/health через TestClient,
-    # проверить код ответа и тело
-    raise NotImplementedError
+    client = TestClient(create_app())
+
+    response = client.get("/api/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_health_supports_head():
+    client = TestClient(create_app())
+
+    response = client.head("/api/health")
+
+    assert response.status_code == 200
+    assert response.content == b""
